@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wadzanai Tadyanemhandu | Electrical Engineer, Applied Machine Intelligence</title>
+<meta name="description" content="Portfolio of Wadzanai Tadyanemhandu, electrical engineer with a Master's in Applied Machine Intelligence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ich,opsz,wght,SOFT@0,9..144,400..700,100;1,9..144,400..700,100&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== COLORS: dark blue, white, light blue, blush pink =====
+     Change these hex codes to adjust the whole site. */
+  :root {
+    --paper: #0C1325;       /* dark blue page background */
+    --surface: #15203A;     /* slightly lighter dark blue */
+    --ink: #FFFFFF;         /* white text */
+    --muted: #C3CCE0;       /* soft blue-grey for paragraphs */
+    --line: #26304D;        /* dividers */
+    --pink: #F4A9C6;        /* blush pink accent */
+    --pink-soft: #33243F;   /* tag background */
+    --blue: #8EC8F4;        /* light blue */
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.7 "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; border-radius: 4px; }
+
+  h1, h2, h3 {
+    font-family: "Fraunces", Georgia, "Times New Roman", serif;
+    font-variation-settings: "SOFT" 100;
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.005em;
+  }
+
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* ===== NAV ===== */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .logo { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.4rem; text-decoration: none; }
+  .logo span { color: var(--pink); }
+  nav ul { list-style: none; display: flex; gap: 28px; }
+  nav ul a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 0.95rem; }
+  nav ul a:hover { color: var(--ink); }
+
+  /* ===== HERO ===== */
+  .hero { padding: 72px 0 88px; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;   /* text gets more room than the photo */
+    gap: 56px;
+    align-items: center;
+  }
+.hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); font-weight: 600; }
+  .role { margin-top: 16px; font-size: 1.25rem; color: var(--blue); font-weight: 600; }
+  .intro { margin-top: 20px; max-width: 34em; color: var(--muted); font-size: 1.125rem; }
+  .actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; padding: 12px 26px; border-radius: 999px;
+    font-weight: 600; text-decoration: none; border: 2px solid var(--ink);
+  }
+  .btn-main { background: var(--pink); border-color: var(--pink); color: var(--paper); }
+  .btn-main:hover { background: var(--ink); border-color: var(--ink); }
+  .btn-alt:hover { border-color: var(--pink); color: var(--pink); }
+  .now {
+    margin-top: 32px; max-width: 34em; padding: 14px 18px;
+    border-left: 3px solid var(--pink); background: var(--surface); border-radius: 0 12px 12px 0;
+    font-size: 0.975rem; color: var(--muted);
+  }
+  .now strong { color: var(--ink); font-weight: 600; }
+
+  .photo-frame {
+    position: relative;
+    width: 100%;
+    max-width: 360px;          /* THIS is what keeps the photo from taking over */
+    justify-self: end;
+  }
+  .photo-frame::before {
+    content: ""; position: absolute; inset: 16px -16px -16px 16px;
+    border: 2px solid var(--pink); border-radius: 999px 999px 18px 18px;
+  }
+  .photo-frame img, .photo-fallback {
+    position: relative; width: 100%; aspect-ratio: 4 / 5;
+    object-fit: cover; object-position: top; border-radius: 999px 999px 18px 18px;
+    background: var(--surface);
+  }
+  .photo-fallback {
+    display: none; align-items: center; justify-content: center;
+    font: italic 600 4rem "Fraunces", Georgia, serif; color: var(--pink); border: 1px solid var(--line);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 88px 0; }
+  section + section { border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(1.9rem, 3.5vw, 2.5rem); margin-bottom: 32px; }
+
+  .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; }
+  .about-grid p { max-width: 36em; }
+  .about-grid p + p { margin-top: 16px; }
+  .skills h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+  .skills div + div { margin-top: 32px; }
+  .skills p { color: var(--muted); }
+  .skills p + p { margin-top: 12px; }
+  .project p + p { margin-top: 12px; }
+  .subhead { margin-top: 72px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+  .tags li {
+    font-size: 0.875rem; padding: 4px 12px; border-radius: 999px;
+    background: var(--pink-soft); color: var(--ink);
+  }
+
+  /* projects as rows, not identical cards */
+  .project {
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px;
+    padding: 32px 0; border-top: 1px solid var(--line);
+  }
+  .project:last-child { border-bottom: 1px solid var(--line); }
+  .project h3 { font-size: 1.4rem; font-weight: 600; }
+  .project .kind { color: var(--pink); font-weight: 600; font-size: 0.95rem; margin-top: 6px; }
+  .project .tags { margin-top: 16px; }
+  .project p { color: var(--muted); max-width: 38em; }
+  .project .links { margin-top: 14px; display: flex; gap: 20px; }
+  .project .links a { font-weight: 600; text-decoration-color: var(--pink); text-underline-offset: 4px; }
+
+  /* experience timeline */
+  .timeline { list-style: none; border-left: 2px solid var(--line); margin-left: 6px; }
+  .timeline li { position: relative; padding: 0 0 40px 32px; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li::before {
+    content: ""; position: absolute; left: -8px; top: 6px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--paper); border: 2px solid var(--pink);
+  }
+  .timeline h3 { font-size: 1.2rem; font-weight: 600; }
+  .timeline .meta { color: var(--muted); font-size: 0.95rem; margin: 2px 0 10px; }
+  .timeline p { max-width: 40em; }
+
+  /* contact */
+  .contact { text-align: left; }
+  .contact p { max-width: 34em; color: var(--muted); font-size: 1.125rem; }
+  .contact .email {
+    display: inline-block; margin-top: 24px;
+    font: italic 600 clamp(1.3rem, 3.5vw, 2rem) "Fraunces", Georgia, serif;
+    text-decoration-color: var(--pink); text-underline-offset: 6px; word-break: break-word;
+  }
+  .contact .actions { margin-top: 28px; }
+
+  footer { padding: 32px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 820px) {
+    nav ul { gap: 16px; }
+    nav ul a { font-size: 0.875rem; }
+    .hero { padding-top: 40px; }
+    .hero-grid, .about-grid, .project { grid-template-columns: 1fr; gap: 32px; }
+    .photo-frame { justify-self: start; max-width: 260px; order: -1; }
+    .project { gap: 12px; }
+    section { padding: 64px 0; }
+  }
+  @media (max-width: 480px) {
+    nav ul li:first-child { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a href="#top" class="logo">Wadzanai<span>.</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <h1>Wadzanai Tadyanemhandu</h1>
+          <p class="role">Electrical Engineer | Applied Machine Intelligence</p>
+          <p class="intro">I learned engineering inside a power plant in Zimbabwe, where even a near-perfect system still had faults. Now I study and build AI that sees problems coming, with people kept in the loop.</p>
+          <div class="actions">
+            <a class="btn btn-main" href="#projects">See my projects</a>
+            <a class="btn btn-alt" href="https://www.linkedin.com/in/tadyanemhandu-w/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+          </div>
+          <!-- EDIT: update this whenever what you are doing changes -->
+          <p class="now"><strong>Currently:</strong> completing a Master’s in Applied Machine Intelligence at Northeastern University, serving as a peer mentor, and open to roles in data and AI.</p>
+        </div>
+
+        <div class="photo-frame">
+          <!-- EDIT: put your photo in the same folder and name it photo.jpg -->
+          <img src="photo.jpg" alt="Portrait of Wadzanai Tadyanemhandu"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="photo-fallback" aria-hidden="true">WT</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <h2>About</h2>
+        <p>My path into AI started at home in Zimbabwe, at Zimbabwe Power Company. I worked on the commissioning of a 600 MW power plant that added new capacity to the national grid, and I got to watch an almost perfect system come together from scratch, with state-of-the-art equipment and careful engineering at every step.</p>
+        <p>Even so, faults still happened. Problems still had to be solved, and usually only after they showed up. I kept thinking the better way was to predict them and prescribe a fix before they ever took place. That mindset is what led me to study AI.</p>
+        <p>Now that I build models and work with AI agents, I keep seeing the same thing: there is always a missing piece. AI gets a lot right, but it is rarely complete on its own, so people still need to be in the loop. I want to build AI with a human-first approach, systems that are safe and reliable for anyone who depends on them. That is why I am drawn to research in AI safety and security.</p>
+      </div>
+      <div class="skills">
+        <div>
+          <h3>What I work with</h3>
+          <p>Python is my main language, along with SQL. For machine learning I use PyTorch, TensorFlow, scikit-learn and XGBoost, and I build and evaluate multi-agent LLM systems.</p>
+          <p>On the data side, I build ETL pipelines with PySpark and Databricks, and share results through Tableau and Power BI.</p>
+          <p>My engineering background shows up in how I work: careful evaluation, error analysis, and debugging until I understand why something failed.</p>
+        </div>
+        <div>
+          <h3>Community</h3>
+          <p>Academic and Career Chair at the African Graduate Student Association, peer mentor, IEEE student member, and community volunteer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <!-- To add a code link to a project: find its "links" line, delete the comment markers around it, and paste your URL. -->
+
+      <article class="project">
+        <div>
+          <h3>Power system fault detection and classification</h3>
+          <p class="kind">Machine learning for power systems</p>
+          <ul class="tags"><li>Python</li><li>scikit-learn</li><li>Random Forest</li><li>Error analysis</li></ul>
+        </div>
+        <div>
+          <p>Faults are the problem that pulled me into AI, so this is the project closest to my story. I built a Random Forest pipeline that detects and classifies faults from simulated three-phase voltage and current data. It reaches 99.79% accuracy at detecting a fault and 88.43% at classifying six fault types.</p>
+          <p>The most useful part was digging into the mistakes. I traced a key misclassification to near-zero ground current under balanced faults, which points to exactly where the model can improve next.</p>
+          <div class="links"><a href="https://github.com/Wadzanai-rejoicee/three-phase-power-system-fault-detection" target="_blank" rel="noopener">View code</a></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>Agentic AI–powered competitive intelligence system</h3>
+          <p class="kind">Graduate capstone research, Northeastern University, team of eight</p>
+          <ul class="tags"><li>Agentic AI</li><li>Multi-agent software development</li><li>LLM evaluation</li><li>Information retrieval</li><li>Human-in-the-loop AI</li></ul>
+        </div>
+        <div>
+          <p>An agentic AI system for competitive intelligence in the biopharmaceutical industry. It automates the collection, processing and analysis of publicly available information to produce citation-backed reports, and explores how well AI can identify emerging competitive threats, track pharmaceutical developments and synthesize evidence for strategic decisions.</p>
+          <p>To evaluate its reliability, we ran historical backtests with fixed information cutoff dates, so the system only saw evidence published before known outcomes. We also benchmarked it against Claude and Gemini on an industry-relevant pharmaceutical research question.</p>
+          <p>The findings exposed real limits in information retrieval, competitor discovery and evidence synthesis, and showed why adaptive search, rigorous AI evaluation and human expert oversight matter.</p>
+          <!-- <div class="links"><a href="PASTE-LINK-HERE" target="_blank" rel="noopener">View code</a></div> -->
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>Drug safety signal detection</h3>
+          <p class="kind">Big data and NLP, team of six</p>
+          <ul class="tags"><li>PySpark</li><li>Databricks</li><li>Spark MLlib</li><li>Transformers</li></ul>
+        </div>
+        <div>
+          <p>A team analysis of one million real adverse-event reports from the FDA’s FAERS database on Databricks. I built the PySpark pipeline that cleans the data, from parsing dates and decoding FAERS seriousness flags to standardizing drug names, and I fine-tuned the DistilBERT model that predicts how serious a report is.</p>
+          <p>DistilBERT reached 72.6% accuracy, essentially matching a simpler TF-IDF model on Spark (73.6%) that trained on 20 times more data. That showed the standardized reaction terms carry most of the signal. Together, the team also flagged 34 drug-reaction combinations whose fatal rate rose every quarter.</p>
+          <div class="links"><a href="https://github.com/Wadzanai-rejoicee/faers-drug-safety-signal-detection" target="_blank" rel="noopener">View code</a></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>Responsible AI governance framework</h3>
+          <p class="kind">AI safety and privacy</p>
+          <ul class="tags"><li>NIST AI RMF</li><li>Differential privacy</li><li>Homomorphic encryption</li></ul>
+        </div>
+        <div>
+          <p>A governance framework for face verification systems, aligned with the NIST AI Risk Management Framework, with a Python toolkit that audits error rates across demographic groups, adds differential privacy to published results, and uses homomorphic encryption so audit totals can be computed without exposing any site’s data.</p>
+          <p>The key finding: per-group thresholds equalized false matches but more than doubled false rejections for one group. Threshold tuning moves the error around; it cannot remove it, so the right governance decision is to retrain the model before deployment.</p>
+          <div class="links"><a href="https://github.com/Wadzanai-rejoicee/responsible-ai-face-verification-governance" target="_blank" rel="noopener">View code</a><a href="https://github.com/Wadzanai-rejoicee/responsible-ai-face-verification-governance/blob/main/docs/governance_framework.md" target="_blank" rel="noopener">Read the framework</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <ol class="timeline">
+        <li>
+          <h3>Instructional Assistant</h3>
+          <p class="meta">Northeastern University, Sep 2026 to now</p>
+          <p>I diagnose and fix live hardware, software and systems-integration problems in hybrid classrooms, often mid-class, and explain the fix clearly to faculty and students.</p>
+        </li>
+        <li>
+          <h3>Electrical Engineer</h3>
+          <p class="meta">Zimbabwe Power Company, Mar 2023 to Mar 2025</p>
+          <p>During commissioning of a $1.5B, 600 MW power plant, I analyzed real-time data from safety-critical systems and debugged failure patterns across generators, transformers and protection systems. I worked with other engineering teams on root-cause investigations, testing ideas against noisy operational data, and helped coordinate system integration testing through the move to full operation.</p>
+        </li>
+        <li>
+          <h3>Data Analyst Intern</h3>
+          <p class="meta">Ashleen Investments, Jan 2022 to Dec 2022</p>
+          <p>I analyzed operational data across several business units, found inconsistencies, and shared what I found with leadership through Tableau and Power BI dashboards.</p>
+        </li>
+      </ol>
+
+      <h2 class="subhead">Education</h2>
+      <ol class="timeline">
+        <li>
+          <h3>Master of Professional Studies, Applied Machine Intelligence</h3>
+          <p class="meta">Northeastern University, graduating Dec 2026</p>
+          <p>Coursework includes Applications of AI, Data Governance and Responsible AI, Data Mining, and Data Management and Big Data.</p>
+        </li>
+        <li>
+          <h3>Bachelor of Science, Electrical Engineering</h3>
+          <p class="meta">University of Zimbabwe, May 2024</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>I am looking to grow my career in data and AI, in roles where I can build, analyze, evaluate and improve real systems. I am especially excited by teams that value research in AI safety and security. If that sounds like your team, I would love to hear from you. The best way to reach me is through LinkedIn.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="https://www.linkedin.com/in/tadyanemhandu-w/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-alt" href="https://github.com/Wadzanai-rejoicee" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Wadzanai Tadyanemhandu</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
